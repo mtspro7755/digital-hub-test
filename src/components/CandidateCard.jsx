@@ -6,7 +6,6 @@ const CandidateCard = ({ project, score }) => {
         return "bg-red-500";
     };
 
-    //logique bouton ajoutée
     const isDisabled = score < 30;
 
     return (
