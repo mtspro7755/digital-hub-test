@@ -1,10 +1,20 @@
 const CandidateCard = ({ project, score }) => {
+
+    // logique badge dynamique
+    const getBadgeColor = () => {
+        if (score >= 60) return "bg-green-500";
+        if (score >= 40) return "bg-orange-400";
+        return "bg-red-500";
+    };
+
     return (
         <div className="relative bg-white rounded-xl shadow-md p-5 flex flex-col justify-between">
 
-            {/* Badge statique (temporaire) */}
-            <div className="absolute top-0 right-0 bg-gray-400 text-white px-4 py-2
-        rounded-tl-lg rounded-br-lg rounded-tr-none rounded-bl-none">
+            {/* Badge dynamique */}
+            <div
+                className={`absolute top-0 right-0 ${getBadgeColor()} text-white px-4 py-2 
+        rounded-tl-lg rounded-br-lg rounded-tr-none rounded-bl-none`}
+            >
                 {score}
             </div>
 
